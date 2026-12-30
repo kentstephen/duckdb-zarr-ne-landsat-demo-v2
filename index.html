@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest gain and loss in New England</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<div id="map"></div>
+<section id="left" class="card glass" aria-label="Year and picture">
+  <div id="when">
+    <button class="btn sm" id="yearPrev" title="Year before ([)" aria-label="Year before"><kbd>[</kbd></button>
+    <button id="blink" title="Blink between 2000 and 2026 (B)" aria-label="Blink between 2000 and 2026"><b id="year"></b><kbd>B</kbd></button>
+    <button class="btn sm" id="yearNext" title="Year after (])" aria-label="Year after"><kbd>]</kbd></button>
+  </div>
+  <div class="seg" role="group" aria-label="Picture (V)">
+    <button data-false="false" aria-pressed="true">True color</button><button data-false="true" aria-pressed="false">False color <kbd>V</kbd></button>
+  </div>
+  <div id="tint" hidden>
+    <p>Change in NBR, 2000 to <b id="tintYear"></b></p>
+    <div id="ramp" aria-hidden="true"></div><p class="ends"><span id="thin">loss</span><span id="thick">gain</span></p>
+    <p class="note">NBR is the burn index: up with more green forest, down where trees are cut, burned or cleared.</p>
+  </div>
+  <div id="tools">
+    <button id="home" title="Whole region (X)">Reset <kbd>X</kbd></button><button id="labels" aria-pressed="true" title="Place names on or off (L)">Labels <kbd>L</kbd></button><button id="full" title="Full screen (F)">Full screen <kbd>F</kbd></button>
+  </div>
+</section>
+<section id="panel" class="card glass empty" aria-label="The places you picked, against New England">
+  <header>
+    <div><h1 id="name">New England</h1><p class="note" id="coords"></p></div>
+    <button id="fold" class="btn" aria-expanded="true" aria-controls="body" aria-label="Close the chart" title="Close the chart (C)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4"/></svg></button>
+  </header>
+  <div id="body">
+  <div id="step" hidden><button class="btn sm" id="stepPrev" title="Previous town in the list (P)" aria-label="Previous town">‹</button><span id="stepOut"></span><button class="btn sm" id="stepNext" title="Next town in the list (N)" aria-label="Next town">›</button></div>
+  <section class="of"><h2>Better or worse than New England <span id="vs"></span></h2>
+    <svg id="versus" class="timed" role="img" aria-label="One bar a year, up when this place did better than New England and down when it did worse"></svg></section>
+  <section class="of"><h2>NBR by year <span id="density"></span></h2>
+    <svg id="lines" class="timed" role="img" aria-label="NBR by year for the town and its county"></svg>
+    <p class="note" id="keys"></p></section>
+  <section class="of"><h2>NBR gain and loss across the town</h2>
+    <svg id="changed" role="img" aria-label="Share of the place's pixels by how much they lost or gained since 2000"></svg>
+    <p class="note" id="share"></p></section>
+  <section class="of"><h2>Average NBR change since 2000</h2>
+    <svg id="change" role="img" aria-label="Average gain or loss since 2000 for the town, its county and New England"></svg></section>
+  <p class="note about">Measured with NBR, the burn index. It goes up where there is more green forest and down where trees are cut, burned or cleared. Gain and loss compare the middle of the last three years with 2000 to 2002. One long orange bar on its own is often a bad image.</p>
+  <section id="towns"><h2>Biggest NBR gains and losses <span id="townsNote">Measuring every town</span></h2>
+    <div class="seg" role="group" aria-label="Which way"><button data-way="gain" aria-pressed="true"><i class="rose"></i>Gain</button><button data-way="loss" aria-pressed="false"><i class="fell"></i>Loss</button></div>
+    <div class="seg small" role="group" aria-label="State"><button data-state="" aria-pressed="false">All</button><button data-state="ME" aria-pressed="false">ME</button><button data-state="NH" aria-pressed="false">NH</button><button data-state="VT" aria-pressed="false">VT</button><button data-state="MA" aria-pressed="false">MA</button><button data-state="CT" aria-pressed="false">CT</button><button data-state="RI" aria-pressed="false">RI</button></div>
+    <div id="rows"></div>
+    <div id="pager"><button class="btn sm" id="pagePrev" aria-label="Previous page">‹</button><span id="pageOut"></span><button class="btn sm" id="pageNext" aria-label="Next page">›</button></div></section>
+  <p class="note" id="status" role="status">Starting DuckDB</p>
+  </div>
+</section>
+<div id="credit"><p id="creditText">Landsat: USGS, via Planetary Computer. Basemap: CARTO, OpenStreetMap. Boundaries: Overture Maps, US Census</p><button id="info" aria-expanded="true" aria-controls="creditText" aria-label="Credits" title="Show or hide the credits (I)">i</button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

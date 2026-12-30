@@ -1,0 +1,31 @@
+{
+  "name": "duckdb-zarr-ne-landsat-demo-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "vite build",
+    "preview": "vite preview --port 5180"
+  },
+  "dependencies": {
+    "@deck.gl/core": "9.4",
+    "@deck.gl/layers": "9.4",
+    "@deck.gl/mapbox": "9.4",
+    "@duckdb/duckdb-wasm": "^1.33.1-dev110.0",
+    "@mapbox/vector-tile": "^3.0.0",
+    "apache-arrow": "^17.0.0",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "maplibre-gl": "5.24",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
+    "zarrita": "^0.7.8"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
