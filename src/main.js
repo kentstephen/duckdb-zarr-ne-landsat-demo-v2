@@ -181,7 +181,7 @@ function begin(pyramid, { region, outline, borders }) {
     let found;
     try { found = await placesAt(...at); } catch (e) { if (current()) say(`The Overture boundaries did not load: ${e.message}. Click again to retry.`); return; }
     if (!current()) return;
-    if (!found.length || !STATES.has(found.at(-1).region)) { say("That is outside New England. Click inside the outline."); return; }
+    if (!found.length || !STATES.has(found.at(-1).region)) { clear(); return; }
     picked = found;
     if (table.at && at !== table.at.at) { table.at = null; fill(); } // a click on the map leaves the list
     repaint(); show();
@@ -201,7 +201,18 @@ function begin(pyramid, { region, outline, borders }) {
     document.body.dataset.took = `${((performance.now() - before) / 1000).toFixed(1)} s`;
     say("Click the map for another place.");
   }
-  map.on("click", (e) => choose([e.lngLat.lng, e.lngLat.lat]));
+  // nothing picked: the outlines go and the card is back to New England and its table
+  function clear() {
+    clicks++; waiting = null; picked = []; table.at = null;
+    $("name").textContent = "New England"; $("coords").textContent = ""; $("body").removeAttribute("aria-busy");
+    if (table.all.length) fill();
+    if (england) say("Click the map for any town.");
+    repaint(); show(); read();
+  }
+  map.on("click", ({ lngLat: { lng, lat } }) => {
+    if (lng < extent.w || lng > extent.e || lat < extent.s || lat > extent.n) clear(); // off the picture: no need to look it up
+    else choose([lng, lat]);
+  });
   map.getCanvas().style.cursor = "crosshair";
 
   // ---- the card: the town, with its county beside it ----
