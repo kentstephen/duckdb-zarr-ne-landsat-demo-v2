@@ -40,4 +40,6 @@ Then open http://localhost:5180.
 - State lines: US Census TIGER
 - Base map: CARTO, OpenStreetMap
 
-`public/zarr.duckdb_extension.wasm` is a build of duckdb-zarr. Its license is in `public/LICENSE-duckdb-zarr.txt`.
+## License
+
+MIT, see `LICENSE`. The one exception is `public/zarr.duckdb_extension.wasm`, a build of duckdb-zarr, which keeps its own license in `public/LICENSE-duckdb-zarr.txt`. The data keeps its providers' terms.
